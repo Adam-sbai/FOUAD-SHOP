@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOUAD SHOP — Skull Caps & Gloves</title>
+<style>
+  :root{
+    --bg:#050506;
+    --bg-2:#0b0b0e;
+    --surface:#101014;
+    --card:#15151b;
+    --card-2:#1c1c24;
+    --line:#ffffff1a;
+    --text:#f4f4f6;
+    --muted:#8b8b98;
+    --accent:#FFDE26;
+    --accent-glow:#FFDE2655;
+    --orange:#f97316;
+    --orange-2:#FB923C;
+    --wa:#25D366;
+    --radius:16px;
+    --ease:cubic-bezier(.2,.8,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+
+  /* aurora glow field */
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .glow b{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+    animation:float 14s var(--ease) infinite}
+  .glow b:nth-child(1){width:420px;height:420px;background:#FFDE26; top:-8%;left:-6%;opacity:.4}
+  .glow b:nth-child(2){width:380px;height:380px;background:#EA580C; top:30%;right:-8%;opacity:.32;animation-delay:-4s}
+  .glow b:nth-child(3){width:460px;height:460px;background:#8a6d00; bottom:-12%;left:30%;animation-delay:-8s}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(40px,-30px) scale(1.08)}
+    66%{transform:translate(-30px,20px) scale(.96)}
+  }
+  main,header,footer,.marquee{position:relative;z-index:1}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,5,6,.7);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .founder{display:flex;align-items:center;gap:14px}
+  .founder-img{
+    width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:top;
+    border:2px solid var(--accent);
+    box-shadow:0 0 0 4px #050506,0 0 24px var(--accent-glow);
+    animation:avatarFloat 5s var(--ease) infinite;
+    transition:transform .3s var(--ease),box-shadow .3s;
+  }
+  .founder-img:hover{transform:scale(1.08);box-shadow:0 0 0 4px #050506,0 0 34px var(--accent-glow)}
+  @keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .founder-tag{display:flex;flex-direction:column;line-height:1.15}
+  .founder-tag b{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .founder-tag span{font-size:.68rem;color:var(--muted)}
+  .logo{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+  .logo .fouad{
+    background:linear-gradient(90deg,#fff 0%,#fff 35%,var(--accent) 50%,#fff 65%,#fff 100%);
+    background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sheen 4.5s linear infinite;display:inline-block;
+  }
+  .logo .logo-dot{
+    color:var(--accent);animation:logoPulse 2.4s var(--ease) infinite;
+    filter:drop-shadow(0 0 10px var(--accent-glow));display:inline-block;
+  }
+  @keyframes sheen{from{background-position:250% 0}to{background-position:-100% 0}}
+  @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .cart-btn{
+    position:relative;background:var(--card);border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:9px 15px;font-size:.9rem;font-weight:700;min-height:44px;
+    display:flex;align-items:center;gap:8px;transition:border-color .2s,transform .15s;
+  }
+  .cart-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .cart-btn.pop{animation:pop .4s var(--ease)}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .cart-count{
+    background:var(--orange);color:#0a0a0a;font-weight:800;min-width:22px;height:22px;
+    border-radius:11px;display:grid;place-items:center;font-size:.75rem;padding:0 6px;
+  }
+
+  /* marquee */
+  .marquee{background:linear-gradient(90deg,#0a0a0e,#141418,#0a0a0e);color:var(--accent);overflow:hidden;white-space:nowrap;font-weight:800;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 18px var(--accent-glow)}
+  .marquee-inner{display:inline-block;padding:9px 0;animation:scroll 24s linear infinite}
+  .marquee-inner span{margin:0 28px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Hero */
+  .hero{max-width:1120px;margin:auto;padding:60px 20px 34px;display:grid;grid-template-columns:1.15fr 1fr;gap:38px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent)}
+  .hero h1{font-size:clamp(2.7rem,6.4vw,4.4rem);font-weight:900;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--orange-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);margin:18px 0 26px;max-width:44ch;font-size:1.05rem}
+  .hero-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hero-imgs figure{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+  .hero-imgs img{width:100%;height:230px;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}
+  .hero-imgs figure:hover img{transform:scale(1.06)}
+  .hero-imgs figure:first-child{grid-row:span 2}
+  .hero-imgs figure:first-child img{height:474px}
+  .hero-imgs figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(0deg,#000000cc,transparent);color:#fff}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#04110d;font-weight:900;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;padding:15px 28px;border-radius:14px;text-decoration:none;min-height:48px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 0 #8a6d00}
+  .cta:hover{transform:translateY(-3px);box-shadow:0 10px 0 #8a6d00,0 22px 44px var(--accent-glow)}
+  .cta:active{transform:translateY(0);box-shadow:0 2px 0 #8a6d00}
+
+  /* section shell */
+  .section{max-width:1120px;margin:auto;padding:34px 20px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+  .section-head h2 span{color:var(--accent)}
+  .section-head .sub{color:var(--muted);font-size:.9rem;margin-top:4px;max-width:52ch}
+  .price-tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:800;font-size:1rem}
+  .price-tag small{color:var(--muted);font-weight:600}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);border-color:#ffffff3a;box-shadow:0 24px 50px -20px #000000cc}
+  .card-img{position:relative;overflow:hidden;background:var(--surface)}
+  .card-img img{width:100%;height:250px;object-fit:cover;object-position:top;transition:transform .9s var(--ease)}
+  .card:hover .card-img img{transform:scale(1.07)}
+  .badge{position:absolute;top:10px;right:10px;background:var(--orange);color:#0a0a0a;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;z-index:2}
+  .badge.green{background:var(--accent)}
+  .card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card-body h3{font-size:1.02rem;font-weight:800}
+  .card-body .sub{color:var(--muted);font-size:.84rem}
+  .card .price{color:var(--accent);font-weight:900;font-size:1.15rem}
+  .sizes{display:flex;gap:6px;flex-wrap:wrap}
+  .size{background:transparent;border:1px solid var(--line);color:var(--text);min-width:44px;height:38px;padding:0 10px;border-radius:9px;font-size:.78rem;font-weight:700;transition:all .18s var(--ease)}
+  .size:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .size.sel{background:var(--accent);border-color:var(--accent);color:#04110d}
+  .add-btn{margin-top:auto;width:100%;min-height:48px;border:none;border-radius:11px;background:var(--card-2);color:var(--text);font-weight:800;font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s,transform .12s}
+  .add-btn:hover{background:var(--accent);color:#04110d;transform:translateY(-1px)}
+  .add-btn:active{transform:scale(.98)}
+  .size-hint{color:var(--orange-2);font-size:.78rem;font-weight:700;min-height:1em}
+
+  /* gloves product with gallery */
+  .glove-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;transition:transform .3s var(--ease),border-color .3s}
+  .glove-card:hover{transform:translateY(-6px);border-color:#ffffff3a;box-shadow:0 24px 50px -20px #000}
+  .gmain{position:relative;background:var(--surface);overflow:hidden}
+  .gmain img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:center;transition:opacity .4s var(--ease),transform .6s var(--ease)}
+  .gmain img.zoom{transform:scale(1.04)}
+  .gthumbs{display:flex;gap:8px;padding:12px;background:var(--surface)}
+  .gthumbs button{flex:1;overflow:hidden;border:2px solid transparent;border-radius:9px;padding:0;background:none;transition:border-color .2s,transform .18s}
+  .gthumbs button:hover{transform:translateY(-2px)}
+  .gthumbs button.active{border-color:var(--accent)}
+  .gthumbs img{width:100%;height:64px;object-fit:cover;object-position:top}
+  .gbody{padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+
+  /* bundle banner */
+  .bundle{background:
+      radial-gradient(120% 140% at 8% 0%,#241c00 0%,transparent 55%),
+      radial-gradient(120% 140% at 92% 100%,#3a1c05 0%,transparent 55%),
+      var(--card);
+    border:1px solid #ffffff22;border-radius:22px;overflow:hidden;
+    display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;padding:30px}
+  .bundle:hover{border-color:#ffffff40}
+  .bundle .save{display:inline-block;background:var(--orange);color:#0a0a0a;font-weight:900;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:12px}
+  .bundle h3{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:900;text-transform:uppercase;line-height:1}
+  .bundle .bp{display:flex;align-items:baseline;gap:12px;margin:14px 0 16px}
+  .bundle .bp .was{color:var(--muted);text-decoration:line-through;font-size:1.1rem}
+  .bundle .bp .now{color:var(--accent);font-weight:900;font-size:2.3rem}
+  .bundle ul{list-style:none;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+  .bundle ul li::before{content:"✓ ";color:var(--accent);font-weight:900}
+  .bundle .bpics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bundle .bpics img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);transition:transform .6s var(--ease)}
+  .bundle .bpics img:hover{transform:scale(1.04)}
+
+  /* info strip */
+  .info{max-width:1120px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .info-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform .3s var(--ease),border-color .3s}
+  .info-item:hover{transform:translateY(-4px);border-color:#ffffff30}
+  .info-item h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .info-item p{color:var(--muted);font-size:.9rem}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);margin-top:34px}
+  .foot{max-width:1120px;margin:auto;padding:28px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .foot p{color:var(--muted);font-size:.85rem}
+  .socials{display:flex;gap:12px;flex-wrap:wrap}
+  .socials a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--text);text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:12px;transition:all .2s var(--ease)}
+  .socials a:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+  .socials a.wa:hover{border-color:var(--wa);color:var(--wa)}
+  .socials a.ig:hover{border-color:#E1306C;color:#F777B2}
+
+  /* floating whatsapp fab */
+  .fab{position:fixed;bottom:22px;right:22px;z-index:80;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px #25D36655;text-decoration:none;transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+  .fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 1.8s var(--ease) infinite}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+  /* cart drawer */
+  .overlay{position:fixed;inset:0;background:#000000b4;z-index:90;opacity:0;pointer-events:none;transition:opacity .28s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:100;background:var(--bg-2);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .32s var(--ease);display:flex;flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-size:1.1rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+  .close-x{background:none;border:none;color:var(--muted);font-size:1.7rem;line-height:1;width:44px;height:44px;display:grid;place-items:center}
+  .close-x:hover{color:var(--text)}
+  .drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+  .empty{color:var(--muted);text-align:center;margin-top:44px;font-size:.95rem}
+  .cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff0f;animation:slidein .35s var(--ease)}
+  @keyframes slidein{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+  .cart-item img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:10px}
+  .cart-item .name{font-weight:700;font-size:.9rem}
+  .cart-item .meta{color:var(--muted);font-size:.8rem;margin-top:2px}
+  .cart-item .line-price{font-weight:800;font-size:.9rem;white-space:nowrap}
+  .remove{background:none;border:none;color:var(--orange-2);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 0}
+  .drawer-foot{padding:18px 20px;border-top:1px solid var(--line)}
+  .totals{display:flex;justify-content:space-between;font-weight:900;font-size:1.2rem;margin-bottom:14px}
+  .totals small{color:var(--muted);font-weight:600}
+  .wa-order{width:100%;min-height:54px;border:none;border-radius:14px;background:var(--wa);color:#04110d;font-weight:900;font-size:1rem;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .18s,box-shadow .18s}
+  .wa-order:hover{transform:translateY(-2px);box-shadow:0 12px 30px #25D36644}
+  .wa-order:disabled{background:var(--card);color:var(--muted);cursor:not-allowed;transform:none;box-shadow:none}
+  .note{color:var(--muted);font-size:.75rem;text-align:center;margin-top:10px}
+
+  /* toast */
+  .toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,120%);background:var(--accent);color:#04110d;font-weight:800;font-size:.9rem;padding:13px 24px;border-radius:12px;z-index:120;opacity:0;transition:all .35s var(--ease);pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:40px}
+    .hero-imgs img,.hero-imgs figure:first-child img{height:210px}
+    .hero-imgs figure:first-child{grid-row:auto}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .glove-card{grid-template-columns:1fr}
+    .bundle{grid-template-columns:1fr;padding:22px}
+    .info{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .grid{gap:12px}
+    .card-img img{height:200px}
+    .founder-img{width:44px;height:44px}
+    .founder{gap:10px}
+    .founder-tag{display:none}
+    .logo{font-size:1.35rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"><b></b><b></b><b></b></div>
+
+<header>
+  <nav class="nav">
+    <div class="founder">
+      <img class="founder-img" src="assets/fouad.png" alt="Fouad, founder of Fouad Shop">
+      <div class="logo"><span class="fouad">Fouad</span><span class="logo-dot">·</span>Shop</div>
+      <div class="founder-tag"><b>Founder</b><span>Fouad</span></div>
+    </div>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Skull caps · 70 DH ·</span><span>Gloves · 60 DH ·</span><span>Bundle · 110 DH ·</span>
+    <span>Skull caps · 70 DH ·</span><span>Gloves · 60 DH ·</span><span>Bundle · 110 DH ·</span>
+  </div>
+</div>
+
+<section class="hero reveal">
+  <div>
+    <span class="eyebrow">New drop · Street grade</span>
+    <h1>Skull caps &<br><em>gloves</em>. One store.</h1>
+    <p>Lightweight, sweat-wicking caps and all-black Nike-style knit gloves. Grab a cap + gloves bundle and save 20 DH.</p>
+    <a class="cta" href="#shop">Shop the drop ↓</a>
+  </div>
+  <div class="hero-imgs">
+    <figure><img src="assets/cap1.png" alt="Black skull cap"><figcaption>Cap · 70 DH</figcaption></figure>
+    <figure><img src="assets/glove1.png" alt="Black knit gloves"><figcaption>Gloves · 60 DH</figcaption></figure>
+    <figure><img src="assets/cap3.png" alt="Red performance skull cap"><figcaption>Cap · 70 DH</figcaption></figure>
+  </div>
+</section>
+
+<section class="section reveal" id="shop">
+  <div class="section-head">
+    <div>
+      <h2>The <span>Skull Caps</span></h2>
+      <p class="sub">Seamless stretch fit. Pick your size, add to cart, order on WhatsApp.</p>
+    </div>
+    <div class="price-tag">70 DH <small>/ cap</small></div>
+  </div>
+  <div class="grid" id="capGrid"></div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <div>
+      <h2>The <span>Gloves</span></h2>
+      <p class="sub">All-black knit, Nike-swoosh. Six views of one glove — tap a thumbnail to flip it.</p>
+    </div>
+    <div class="price-tag">60 DH <small>/ pair</small></div>
+  </div>
+  <div class="glove-card">
+    <div>
+      <div class="gmain"><img id="gmain" src="assets/glove1.png" alt="Black Nike-style knit gloves"></div>
+      <div class="gthumbs" id="gthumbs"></div>
+    </div>
+    <div class="gbody">
+      <span class="badge green" style="position:static;display:inline-block">Hot</span>
+      <h3 style="font-size:1.3rem">Gloves — All Black</h3>
+      <div class="sub" style="color:var(--muted);font-size:.9rem">Knit fit · thumb-down grip · swoosh detail</div>
+      <div class="price" style="color:var(--accent);font-weight:900;font-size:1.2rem">60 DH</div>
+      <div class="size-hint" id="hint-glove">One size fits most</div>
+      <button class="add-btn" data-p="glove" data-price="60">Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="bundle">
+  <div class="bundle" style="transition:transform .3s var(--ease),border-color .3s">
+    <div>
+      <span class="save">Save 20 DH</span>
+      <h3>Cap + Gloves<br>Bundle</h3>
+      <div class="bp">
+        <span class="was">130 DH</span>
+        <span class="now">110 DH</span>
+      </div>
+      <ul>
+        <li>Any skull cap you like</li>
+        <li>One pair of gloves</li>
+        <li>Pick the cap size below</li>
+      </ul>
+      <div class="sizes" id="bundleSizes" role="group" aria-label="Choose cap size for the bundle" style="margin-top:16px"></div>
+      <div class="size-hint" id="hint-bundle" style="margin-top:8px">Pick the cap size first</div>
+      <button class="add-btn" data-p="bundle" data-price="110" style="margin-top:12px">Add bundle to cart</button>
+    </div>
+    <div class="bpics">
+      <img src="assets/cap1.png" alt="Black skull cap">
+      <img src="assets/glove1.png" alt="Black knit gloves">
+      <img src="assets/cap4.png" alt="Charcoal skull cap">
+      <img src="assets/glove3.png" alt="Gloves palm view">
+    </div>
+  </div>
+</section>
+
+<section class="info">
+  <div class="info-item reveal"><h4>Sizes</h4><p>Caps: XS · S · M · XL · XXL. Gloves: one size fits most.</p></div>
+  <div class="info-item reveal"><h4>Ordering</h4><p>Add to cart, hit “Order on WhatsApp” — we confirm within a few hours.</p></div>
+  <div class="info-item reveal"><h4>Payment</h4><p>Pay on delivery. Simple as that.</p></div>
+</section>
+
+<footer>
+  <div class="foot">
+    <p>© 2026 Fouad Shop — skull caps & gloves, street grade.</p>
+    <div class="socials">
+      <a class="wa" href="https://wa.me/34663732437" target="_blank" rel="noopener">💬 +34 663 73 24 37</a>
+      <a class="ig" href="https://www.instagram.com/fouuad_ka" target="_blank" rel="noopener">📸 @fouuad_ka</a>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/34663732437" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#04110d" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.8l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0 1 12 4zm-3 4c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s1 2.4 1.1 2.6c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.5-.7c-.2-.1-.4-.1-.6.1l-.8.9c-.1.2-.3.2-.5.1-.7-.3-1.6-.9-2.2-1.7-.2-.3-.2-.5 0-.7l.4-.5c.1-.2.2-.3.1-.5l-.7-1.6c-.1-.3-.3-.2-.5-.2H9z"/></svg>
+</a>
+
+<!-- cart -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="close-x" id="closeCart" aria-label="Close cart">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="totals"><small>Subtotal</small><span id="subtotal">0 DH</span></div>
+    <a class="wa-order" id="waOrder" href="#" target="_blank" rel="noopener" disabled>Order on WhatsApp →</a>
+    <p class="note">Opens WhatsApp with your order filled in — just hit send.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+const PRICE_CAP=70, PRICE_GLOVE=60, PRICE_BUNDLE=110;
+const SIZES=["XS","S","M","XL","XXL"];
+const WHATSAPP="34663732437";
+
+const CAPS=[
+  {id:"cap1",name:"Black Classic",sub:"Seamless stretch · matte black",img:"assets/cap1.png",badge:"Best seller",badgeCls:""},
+  {id:"cap2",name:"Black Skull",sub:"Skull patch · street staple",img:"assets/cap2.png",badge:"Street",badgeCls:""},
+  {id:"cap3",name:"Red Pro",sub:"Knit mesh · performance red",img:"assets/cap3.png",badge:"Hot",badgeCls:"green"},
+  {id:"cap4",name:"Charcoal Raw",sub:"Washed charcoal · lived-in",img:"assets/cap4.png",badge:"New",badgeCls:"green"},
+];
+
+let cart=[];
+const sel={};
+function getSel(id){if(!sel[id])sel[id]={size:null};return sel[id];}
+
+// caps
+const capGrid=document.getElementById("capGrid");
+CAPS.forEach((c,i)=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`
+    <div class="card-img"><img src="${c.img}" alt="${c.name} skull cap" loading="lazy"><span class="badge ${c.badgeCls}">${c.badge}</span></div>
+    <div class="card-body">
+      <h3>${c.name}</h3>
+      <div class="sub">${c.sub}</div>
+      <div class="price">${PRICE_CAP} DH</div>
+      <div class="size-hint" id="hint-${c.id}">Pick a size first</div>
+      <div class="sizes" role="group" aria-label="Choose size for ${c.name}">
+        ${SIZES.map(s=>`<button class="size" data-p="${c.id}" data-s="${s}">${s}</button>`).join("")}
+      </div>
+      <button class="add-btn" data-p="${c.id}" data-price="${PRICE_CAP}">Add to cart</button>
+    </div>`;
+  card.style.transitionDelay=(i*0.06)+"s";
+  capGrid.appendChild(card);
+});
+
+// gloves thumbnails
+const GLOVE_IMGS=["glove1","glove2","glove3","glove4","glove5","glove6"].map(g=>`assets/${g}.png`);
+const gthumbs=document.getElementById("gthumbs"), gmain=document.getElementById("gmain");
+GLOVE_IMGS.forEach((src,i)=>{
+  const b=document.createElement("button");
+  b.innerHTML=`<img src="${src}" alt="Glove view ${i+1}">`;
+  if(i===0)b.classList.add("active");
+  b.onclick=()=>{
+    gthumbs.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    gmain.style.opacity=0;
+    setTimeout(()=>{gmain.src=src;gmain.onload=()=>gmain.style.opacity=1;},180);
+  };
+  gthumbs.appendChild(b);
+});
+gmain.closest(".gmain").addEventListener("mouseenter",()=>gmain.classList.add("zoom"));
+gmain.closest(".gmain").addEventListener("mouseleave",()=>gmain.classList.remove("zoom"));
+
+// bundle size picker
+const bundleSizes=document.getElementById("bundleSizes");
+SIZES.forEach(s=>{
+  const b=document.createElement("button");
+  b.className="size";b.dataset.p="bundle";b.dataset.s=s;b.textContent=s;
+  bundleSizes.appendChild(b);
+});
+
+// global click: sizes + add
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.classList.contains("size")){
+    const p=t.dataset.p,s=t.dataset.s,st=getSel(p);
+    st.size=s;
+    t.parentElement.querySelectorAll(".size").forEach(b=>b.classList.toggle("sel",b.dataset.s===s));
+    const hint=document.getElementById("hint-"+p);if(hint)hint.textContent="";
+  }
+  if(t.classList.contains("add-btn")){
+    const p=t.dataset.p,price=+t.dataset.price,st=getSel(p);
+    let size=null,needSize=(p==="cap"||p.startsWith("cap")||p==="bundle");
+    if(needSize){
+      if(!st.size){const h=document.getElementById("hint-"+p);if(h)h.textContent=p==="bundle"?"Pick the cap size first":"Pick a size first";return;}
+      size=st.size;
+    }else{
+      size="One size";
+    }
+    addToCart(p,price,size);
+  }
+});
+
+function labelFor(p,size){
+  if(p==="glove")return"Gloves — All Black";
+  if(p==="bundle")return"Bundle (cap "+size+" + gloves)";
+  const c=CAPS.find(x=>x.id===p);return c?c.name:p;
+}
+function imgFor(p){
+  if(p==="glove")return"assets/glove1.png";
+  if(p==="bundle")return"assets/cap2.png";
+  const c=CAPS.find(x=>x.id===p);return c?c.img:"";
+}
+
+function addToCart(p,price,size){
+  const key=p+"-"+size;
+  const ex=cart.find(c=>c.key===key);
+  if(ex)ex.qty++;
+  else cart.push({key,p,size,qty:1,price,name:labelFor(p,size),img:imgFor(p)});
+  renderCart();
+  const cb=document.getElementById("cartBtn");cb.classList.remove("pop");void cb.offsetWidth;cb.classList.add("pop");
+  toast("Added — "+labelFor(p,size));
+}
+
+function renderCart(){
+  const body=document.getElementById("drawerBody");
+  if(cart.length===0){
+    body.innerHTML='<p class="empty">Your cart is empty.<br>Go grab something. 🔥</p>';
+    document.getElementById("subtotal").textContent="0 DH";
+    const wa=document.getElementById("waOrder");wa.href="#";wa.disabled=true;
+    document.getElementById("cartCount").textContent="0";return;
+  }
+  body.innerHTML=cart.map(c=>`
+    <div class="cart-item">
+      <img src="${c.img}" alt="${c.name}">
+      <div>
+        <div class="name">${c.name}</div>
+        <div class="meta">Size ${c.size} · ${c.qty} × ${c.price} DH</div>
+        <button class="remove" data-k="${c.key}">Remove</button>
+      </div>
+      <div class="line-price">${c.qty*c.price} DH</div>
+    </div>`).join("");
+  const total=cart.reduce((s,c)=>s+c.qty*c.price,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById("subtotal").textContent=total+" DH";
+  document.getElementById("cartCount").textContent=count;
+
+  const lines=cart.map(c=>`• ${c.name} — ${c.size} × ${c.qty} (${c.qty*c.price} DH)`);
+  const msg=`Hi Fouad Shop! I'd like to order:%0A%0A${lines.join("%0A")}%0A%0ATotal: ${total} DH%0A%0AName:%0ADelivery address:`;
+  const wa=document.getElementById("waOrder");
+  wa.href=`https://wa.me/${WHATSAPP}?text=${msg}`;wa.disabled=false;
+  body.querySelectorAll(".remove").forEach(b=>b.onclick=()=>{cart=cart.filter(c=>c.key!==b.dataset.k);renderCart();});
+}
+
+let toastTimer;
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200);}
+
+const drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");
+function openCart(){drawer.classList.add("open");overlay.classList.add("open");}
+function closeCart(){drawer.classList.remove("open");overlay.classList.remove("open");}
+document.getElementById("cartBtn").onclick=openCart;
+document.getElementById("closeCart").onclick=closeCart;
+overlay.onclick=closeCart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+
+// scroll reveal
+const io=new IntersectionObserver((es)=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+renderCart();
+</script>
+</body>
+</html>
